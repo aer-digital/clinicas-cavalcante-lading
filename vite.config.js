@@ -17,7 +17,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(__dirname, 'index.html'),
-        'via-saude': resolve(__dirname, 'src/views/via-saude/index.html')
+        'via-clinica-saude': resolve(__dirname, 'via-clinica-saude/index.html'),
+        'via-saude': resolve(__dirname, 'via-saude/index.html')
       }
     },
     outDir: 'dist',       // Ativa a geração na pasta dist

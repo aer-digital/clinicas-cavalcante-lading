@@ -7,6 +7,18 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/via-saude",
+        "destination": "/via-clinica-saude/",
+        "type": 301
+      },
+      {
+        "source": "/via-saude/**",
+        "destination": "/via-clinica-saude/",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
         "source": "**",
