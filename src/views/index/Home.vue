@@ -21,6 +21,7 @@ const campanhaTemImagem = ref(Boolean(campanhaExibida.value?.imagem?.trim()));
 
 const CHAT_URL = 'https://wshort.me/OheW';
 const CONVERSION_FORM_URL = 'https://forms.gle/4VbstHsMEsQSbMGc8';
+const RECEPTION_JOBS_URL = 'https://vagas.quarkrh.com.br/cavalcante-neto-gestao-administrativa-ltda';
 
 const abrirChat = (event) => {
   const dominioOficial = /(^|\.)centromedicocavalcante\.com\.br$/.test(window.location.hostname);
@@ -189,6 +190,7 @@ const form = ref({
   empresa: '', // campo honeypot para evitar spam
   token: '',
 });
+const isReceptionSelected = computed(() => form.value.option === 'Recepção');
 const toBase64 = (file) => new Promise((resolve, reject) => {
   const reader = new FileReader();
   reader.readAsDataURL(file);
@@ -903,36 +905,14 @@ const estaDentroDoHorarioComercial = computed(() => {
           <div class="col-md-4">
             <h3 style="margin-bottom: 15px; color: #d9d9d9;">Trabalhe conosco</h3>
             <form id="contact-form" ref="formElement" @submit.prevent="sendEmail">
-              <!-- Campos normais -->
               <div class="row">
                 <!-- Honeypot: campo invisível para bots -->
                 <input type="text" name="empresa" v-model="form.empresa" style="display:none;" tabindex="-1"
                   autocomplete="off" />
 
-                <div class="col-lg-12">
-                  <input type="text" name="from_name" v-model="form.name" class="form-control mb-3"
-                    placeholder="Nome Completo" required />
-                </div>
-                <div class="col-lg-8">
-                  <input type="text" name="city" v-model="form.cidade" class="form-control mb-3" placeholder="Cidade"
-                    required />
-                </div>
-                <div class="col-lg-4">
-                  <input type="text" name="state" v-model="form.estado" class="form-control mb-3" placeholder="Estado"
-                    required />
-                </div>
-                <div class="col-lg-12">
-                  <input type="email" name="from_email" v-model="form.email" class="form-control mb-3"
-                    placeholder="Email" required />
-                </div>
-                <!-- <div class="col-lg-12">
-                  <textarea v-model="form.message" class="form-control mb-3" rows="4" placeholder="Mensagem"
-                    required></textarea>
-                </div> -->
-
                 <!-- Dropdown -->
-                <div class="col-lg-8">
-                  <select name="option" class="form-select mb-3" v-model="form.option" required>
+                <div class="col-lg-12">
+                  <select name="option" class="form-select mb-3" v-model="form.option" aria-label="Vaga desejada" required>
                     <option disabled value="">Selecione uma opção</option>
                     <option>Auxiliar de limpeza</option>
                     <option>Enfermagem</option>
@@ -941,34 +921,71 @@ const estaDentroDoHorarioComercial = computed(() => {
                   </select>
                 </div>
 
-                <!-- Conta simples -->
-                <div class="col-lg-4">
-                  <input
-                    type="number"
-                    :placeholder="captcha.a + '+' + captcha.b + ' = ?'"
-                    id="captcha"
-                    v-model="form.captcha"
-                    class="form-control mb-3"
-                    required
-                    ref="captchaInput"
-                    @input="validateCaptcha"
-                  />
-                </div>
-
-                <!-- Drag & drop -->
-                <div class="col-lg-12">
-                  <div class="border rounded p-4 text-center mb-3" @dragover.prevent @drop.prevent="handleDrop">
-                    <p v-if="!file">Arraste um arquivo aqui (máx. 10MB)</p>
-                    <p v-else>{{ file.name }}</p>
-                    <input type="file" name="attachment" @change="handleFileChange" hidden ref="fileInput" />
-                    <button class="btn btn-outline-secondary mt-2" @click.prevent="$refs.fileInput.click()">Selecionar
-                      Arquivo</button>
+                <template v-if="isReceptionSelected">
+                  <div class="col-lg-12">
+                    <p class="reception-redirect-message mb-3">
+                      As vagas de recepção são divulgadas em nosso portal de oportunidades.
+                    </p>
+                    <a
+                      :href="RECEPTION_JOBS_URL"
+                      class="btn reception-jobs-button"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >Ver vagas de recepção ↗</a>
                   </div>
-                </div>
+                </template>
 
-                <!-- Botão -->
-                <div class="col-lg-12">
-                  <button id="btn-send" class="btn" type="submit" :disabled="emailSended">Enviar 🚀</button>
+                <template v-else-if="form.option">
+                  <div class="col-lg-12">
+                    <input type="text" name="from_name" v-model="form.name" class="form-control mb-3"
+                      placeholder="Nome Completo" aria-label="Nome completo" required />
+                  </div>
+                  <div class="col-lg-8">
+                    <input type="text" name="city" v-model="form.cidade" class="form-control mb-3" placeholder="Cidade"
+                      aria-label="Cidade" required />
+                  </div>
+                  <div class="col-lg-4">
+                    <input type="text" name="state" v-model="form.estado" class="form-control mb-3" placeholder="Estado"
+                      aria-label="Estado" required />
+                  </div>
+                  <div class="col-lg-12">
+                    <input type="email" name="from_email" v-model="form.email" class="form-control mb-3"
+                      placeholder="Email" aria-label="E-mail" required />
+                  </div>
+
+                  <!-- Drag & drop -->
+                  <div class="col-lg-12">
+                    <div class="border rounded p-4 text-center mb-3" @dragover.prevent @drop.prevent="handleDrop">
+                      <p v-if="!file">Arraste um arquivo aqui (máx. 10MB)</p>
+                      <p v-else>{{ file.name }}</p>
+                      <input type="file" name="attachment" @change="handleFileChange" hidden ref="fileInput" />
+                      <button class="btn btn-outline-secondary mt-2" @click.prevent="$refs.fileInput.click()">Selecionar
+                        Arquivo</button>
+                    </div>
+                  </div>
+
+                  <!-- Conta simples -->
+                  <div class="col-lg-12">
+                    <input
+                      type="number"
+                      :placeholder="captcha.a + '+' + captcha.b + ' = ?'"
+                      id="captcha"
+                      v-model="form.captcha"
+                      class="form-control mb-3"
+                      aria-label="Resposta da conta de verificação"
+                      required
+                      ref="captchaInput"
+                      @input="validateCaptcha"
+                    />
+                  </div>
+
+                  <!-- Botão -->
+                  <div class="col-lg-12">
+                    <button id="btn-send" class="btn" type="submit" :disabled="emailSended">Enviar 🚀</button>
+                  </div>
+                </template>
+                <div v-else class="col-lg-12">
+                  <p class="job-selection-hint">Selecione a vaga desejada para continuar.</p>
                 </div>
               </div>
             </form>
@@ -1918,6 +1935,23 @@ body {
 
   #btn-send {
     background-color: #285B49;
+  }
+
+  .job-selection-hint,
+  .reception-redirect-message {
+    color: #d9d9d9;
+  }
+
+  .reception-jobs-button {
+    width: 100%;
+    background-color: #285B49;
+    color: #fff;
+
+    &:hover,
+    &:focus {
+      background-color: #1f493a;
+      color: #fff;
+    }
   }
 }
 
