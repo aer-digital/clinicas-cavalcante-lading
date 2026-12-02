@@ -18,3 +18,6 @@ Ex: id=modalCampanha
 
 
 centromedicocavalcante.com.br
+
+## Acessar o via clinica saude em DEV
+http://localhost:5173/src/views/via-saude/index.html

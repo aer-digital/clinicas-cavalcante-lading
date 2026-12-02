@@ -119,7 +119,7 @@ const faqGroups = [
         <div class="vs-container">
           <div class="vs-header-inner">
             <a href="#inicio" class="vs-logo">
-              <img src="/assets/img/via_saude.png" alt="Via Clínica Saúde" />
+              <img src="/assets/img/logo_via_clinica_saude.png" alt="Via Clínica Saúde" />
             </a>
             <nav class="vs-nav">
               <a href="#inicio">Início</a>
