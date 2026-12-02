@@ -361,7 +361,7 @@ const estaDentroDoHorarioComercial = computed(() => {
             <ul class="nav">
               <li class="scroll-to-section"><a href="#top" class="active">Home</a></li>
               <li class="scroll-to-section"><a href="#nossa-clinica">Nossa clínica</a></li>
-              <li class="scroll-to-section"><a href="#via-saude">Via saúde</a></li>
+              <li class="scroll-to-section"><a href="#via-saude">Via Clínica Saúde</a></li>
               <li class="scroll-to-section"><a href="#plans">Planos</a></li>
               <li class="scroll-to-section"><a href="#portfolio">Parceiros</a></li>
               <li class="scroll-to-section"><a href="#contact">Fale conosco</a></li>
@@ -675,7 +675,7 @@ const estaDentroDoHorarioComercial = computed(() => {
         </div>
         <div class="col-lg-6 align-self-center wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.5s">
           <div class="section-heading">
-            <h6>VIA SAÚDE</h6>
+            <h6>VIA CLÍNICA SAÚDE</h6>
             <h2>Cartão de Descontos Familiar<br><em>Economia</em> &amp; <span>Benefícios</span> em um só lugar</h2>
           </div>
           <div class="row">

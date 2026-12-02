@@ -16,10 +16,10 @@ function togglePreviewFaq(i) {
 }
 
 const previewFaq = [
-  { q: 'O cartão é plano de saúde?', a: 'Não. O Via Saúde é um cartão de benefícios que oferece descontos e condições especiais em serviços de saúde, sem ser um plano de saúde regulamentado.' },
+  { q: 'O cartão é plano de saúde?', a: 'Não. O Via Clínica Saúde é um cartão de benefícios que oferece descontos e condições especiais em serviços de saúde, sem ser um plano de saúde regulamentado.' },
   { q: 'Posso incluir dependentes?', a: 'Sim. O titular pode incluir até 5 dependentes sem acréscimo na mensalidade.' },
   { q: 'Existe carência?', a: 'Não. Não existe carência para utilização dos benefícios — o acesso é imediato após a contratação.' },
-  { q: 'Como funciona o cancelamento?', a: 'O Via Saúde não possui fidelidade. O cancelamento pode ser solicitado a qualquer momento pelos canais de atendimento, desde que não existam mensalidades pendentes.' },
+  { q: 'Como funciona o cancelamento?', a: 'O Via Clínica Saúde não possui fidelidade. O cancelamento pode ser solicitado a qualquer momento pelos canais de atendimento, desde que não existam mensalidades pendentes.' },
   { q: 'Como agendar consultas e exames?', a: 'O agendamento é feito pelos canais de atendimento das unidades credenciadas, tendo o Centro Médico Cavalcante como principal referência.' },
   { q: 'Como funciona a consulta cortesia?', a: 'A partir dos planos Prata e Ouro você tem 1 consulta gratuita por mês nas especialidades previstas no seu plano.' },
 ]
@@ -28,8 +28,8 @@ const faqGroups = [
   {
     category: 'Contratação e Adesão',
     items: [
-      { q: 'O que é o Cartão de Benefícios Via Saúde?', a: 'É um programa de descontos em saúde que oferece acesso a consultas, exames e benefícios odontológicos por uma mensalidade acessível.' },
-      { q: 'O Via Saúde é um plano de saúde?', a: 'Não. É um cartão de benefícios que oferece descontos e condições especiais em serviços de saúde.' },
+      { q: 'O que é o Cartão de Benefícios Via Clínica Saúde?', a: 'É um programa de descontos em saúde que oferece acesso a consultas, exames e benefícios odontológicos por uma mensalidade acessível.' },
+      { q: 'O Via Clínica Saúde é um plano de saúde?', a: 'Não. É um cartão de benefícios que oferece descontos e condições especiais em serviços de saúde.' },
       { q: 'Quais documentos são necessários para contratar?', a: 'Para o titular: RG, CPF ou CNH e comprovante de residência atualizado. Para dependentes: RG, CPF ou CNH.' },
       { q: 'Existe taxa de adesão?', a: 'Sim. Na contratação é cobrada a primeira mensalidade mais uma taxa de adesão equivalente ao valor da mensalidade do plano escolhido.' },
       { q: 'Posso mudar de plano depois de contratar?', a: 'Sim. Nossa equipe poderá orientar sobre a migração para outro plano.' },
@@ -43,7 +43,7 @@ const faqGroups = [
       { q: 'Quem pode ser dependente?', a: 'Cônjuge, filhos e outros familiares, conforme as regras do contrato.' },
       { q: 'Os dependentes também têm direito aos benefícios?', a: 'Sim. Todos os dependentes cadastrados podem utilizar os benefícios previstos no plano contratado.' },
       { q: 'Existe acréscimo na mensalidade devido à idade?', a: 'Não. O valor da mensalidade é fixo de acordo com o plano escolhido e não sofre alteração em função da idade do titular ou dos dependentes cadastrados.' },
-      { q: 'Há limite de idade para contratar o cartão?', a: 'Não. O Cartão Via Saúde pode ser contratado por pessoas de qualquer faixa etária, conforme as condições cadastrais estabelecidas pela empresa.' },
+      { q: 'Há limite de idade para contratar o cartão?', a: 'Não. O Cartão Via Clínica Saúde pode ser contratado por pessoas de qualquer faixa etária, conforme as condições cadastrais estabelecidas pela empresa.' },
       { q: 'O valor aumenta ao incluir dependentes?', a: 'Não. O titular pode incluir até 5 dependentes sem acréscimo no valor da mensalidade do plano contratado.' },
     ]
   },
@@ -73,7 +73,7 @@ const faqGroups = [
       { q: 'Quais formas de pagamento são aceitas?', a: 'Cartão de crédito recorrente, boleto bancário e plano pré-pago (3, 6 ou 12 meses).' },
       { q: 'Posso escolher a data de vencimento?', a: 'Sim. Para pagamento via boleto, o cliente escolhe a data de vencimento.' },
       { q: 'O que acontece se eu atrasar uma mensalidade?', a: 'Os benefícios ficam indisponíveis até a regularização dos pagamentos.' },
-      { q: 'Existe fidelidade contratual?', a: 'Não. O Via Saúde não possui fidelidade. O cancelamento pode ser solicitado a qualquer momento pelos canais de atendimento.' },
+      { q: 'Existe fidelidade contratual?', a: 'Não. O Via Clínica Saúde não possui fidelidade. O cancelamento pode ser solicitado a qualquer momento pelos canais de atendimento.' },
       { q: 'Existe alguma condição para cancelamento?', a: 'Sim. É necessário que não existam mensalidades pendentes em aberto.' },
     ]
   },
@@ -119,7 +119,7 @@ const faqGroups = [
         <div class="vs-container">
           <div class="vs-header-inner">
             <a href="#inicio" class="vs-logo">
-              <img src="/assets/img/via_saude.png" alt="Via Saúde" />
+              <img src="/assets/img/via_saude.png" alt="Via Clínica Saúde" />
             </a>
             <nav class="vs-nav">
               <a href="#inicio">Início</a>
@@ -548,7 +548,7 @@ const faqGroups = [
       <div class="vs-container">
         <div class="vs-section-title">
           <h2>Perguntas <b>Frequentes</b></h2>
-          <p>Tire suas dúvidas sobre o Cartão de Benefícios Via Saúde</p>
+          <p>Tire suas dúvidas sobre o Cartão de Benefícios Via Clínica Saúde</p>
         </div>
 
         <!-- Compact preview -->
@@ -627,11 +627,11 @@ const faqGroups = [
 
 <style lang="scss">
 /* =============================================
-   Via Saúde – Self-contained styles
+   Via Clínica Saúde – Self-contained styles
    All rules scoped under .vs-page
    ============================================= */
 
-/* CSS vars – Via Saúde uses blue as primary */
+/* CSS vars – Via Clínica Saúde uses blue as primary */
 .vs-page {
   --vs-primary: rgb(58, 87, 165);
   --vs-primary-dark: #2d4591;
