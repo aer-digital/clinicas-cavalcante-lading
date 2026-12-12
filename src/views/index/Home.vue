@@ -1933,6 +1933,17 @@ body {
 
   }
 
+  // Native option menus use their own light background, so give them a
+  // matching dark foreground instead of inheriting the select's light text.
+  select option {
+    background-color: #fff;
+    color: #285B49;
+  }
+
+  select option:disabled {
+    color: #6c757d;
+  }
+
   #btn-send {
     background-color: #285B49;
   }
